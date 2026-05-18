@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isValidId(id) { 
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); 
+    }
+    
+    function incoming() { return request.resource.data; }
+    function isSignedIn() { return request.auth != null; }
+    
+    // In this app, admins are defined by a specific email or collection
+    // For now, let's treat the owner email as admin
+    function isAdmin() { 
+      return isSignedIn() && (
+        request.auth.token.email == 'mbnyannick@gmail.com' && 
+        request.auth.token.email_verified == true
+      ); 
+    }
+
+    // Lead Validation
+    function isValidLead(data) {
+      return data.keys().hasAll(['name', 'email', 'phone', 'serviceType', 'message', 'status', 'createdAt']) &&
+             data.keys().size() == 7 &&
+             data.name is string && data.name.size() > 0 && data.name.size() <= 100 &&
+             data.email is string && data.email.size() <= 100 &&
+             data.phone is string && data.phone.size() >= 10 && data.phone.size() <= 20 &&
+             data.serviceType is string &&
+             data.message is string && data.message.size() <= 2000 &&
+             data.status == 'pending' &&
+             data.createdAt == request.time;
+    }
+
+    // Leads Collection Rules
+    match /leads/{leadId} {
+      allow create: if isValidLead(incoming());
+      // Only admins can read/list leads
+      allow get, list, update, delete: if isAdmin();
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Innovative Plumbing",
+  "description": "Premium plumbing services in El Paso, TX. Trusted local experts for repairs, installations, and 24/7 emergencies.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

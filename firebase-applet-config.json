@@ -1,0 +1,10 @@
+{
+  "projectId": "calgen-project",
+  "appId": "1:863046463584:web:dfbeef8292e151bd0c5305",
+  "apiKey": "AIzaSyDP3i-HlE9IsOa0JP4wBEY4AgcJRoSguDY",
+  "authDomain": "calgen-project.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-c12dd67e-4278-4d92-aeab-69354db1c91e",
+  "storageBucket": "calgen-project.firebasestorage.app",
+  "messagingSenderId": "863046463584",
+  "measurementId": ""
+}
